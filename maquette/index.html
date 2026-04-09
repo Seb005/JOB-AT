@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JOB-AT — Emplois en Abitibi-Témiscamingue</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#b9dfff',
+              300: '#7cc5fd',
+              400: '#36a8fa',
+              500: '#0c8deb',
+              600: '#006fc9',
+              700: '#0059a3',
+              800: '#054b86',
+              900: '#0a3f6f',
+              950: '#07284a',
+            },
+            accent: {
+              400: '#facc15',
+              500: '#eab308',
+            },
+            forest: {
+              500: '#16a34a',
+              600: '#15803d',
+            },
+            mining: {
+              500: '#f97316',
+              600: '#ea580c',
+            },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .gradient-hero {
+      background: linear-gradient(135deg, #07284a 0%, #0059a3 50%, #0c8deb 100%);
+    }
+    .gradient-accent {
+      background: linear-gradient(135deg, #facc15 0%, #f97316 100%);
+    }
+    .card-hover {
+      transition: all 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    .badge-premium {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      animation: shimmer 2s infinite;
+    }
+    @keyframes shimmer {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.85; }
+    }
+    .mrc-card {
+      transition: all 0.3s ease;
+    }
+    .mrc-card:hover {
+      transform: scale(1.03);
+    }
+    .stat-number {
+      background: linear-gradient(135deg, #0c8deb, #006fc9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .search-glow:focus-within {
+      box-shadow: 0 0 0 4px rgba(12, 141, 235, 0.2);
+    }
+    .nav-blur {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .scroll-smooth { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-gray-50 scroll-smooth">
+
+  <!-- NAVIGATION -->
+  <nav class="fixed top-0 w-full z-50 bg-white/90 nav-blur border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl gradient-hero flex items-center justify-center">
+            <span class="text-white font-display font-bold text-sm">AT</span>
+          </div>
+          <span class="font-display font-bold text-xl text-brand-950">JOB<span class="text-brand-500">-AT</span></span>
+        </div>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#emplois" class="text-sm font-semibold text-gray-600 hover:text-brand-600 transition">Emplois</a>
+          <a href="#employeurs" class="text-sm font-semibold text-gray-600 hover:text-brand-600 transition">Employeurs</a>
+          <a href="#mrc" class="text-sm font-semibold text-gray-600 hover:text-brand-600 transition">Par MRC</a>
+          <a href="#articles" class="text-sm font-semibold text-gray-600 hover:text-brand-600 transition">Articles</a>
+          <a href="#" class="bg-brand-600 text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-brand-700 transition">Publier une offre</a>
+        </div>
+        <button class="md:hidden p-2">
+          <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="gradient-hero pt-28 pb-20 md:pt-36 md:pb-28 relative overflow-hidden">
+    <!-- Decorative shapes -->
+    <div class="absolute top-20 right-10 w-72 h-72 bg-brand-400/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-accent-400/5 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
+      <div class="text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+          <span class="text-white/90 text-sm font-medium">347 emplois disponibles maintenant</span>
+        </div>
+
+        <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-7xl text-white leading-tight mb-6">
+          Trouve ta job<br>
+          <span class="text-accent-400">en Abitibi-Témiscamingue</span>
+        </h1>
+
+        <p class="text-white/70 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+          Le portail d'emploi des 5 MRC. Un seul endroit pour découvrir toutes les opportunités de la région.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="max-w-2xl mx-auto">
+          <div class="bg-white rounded-2xl p-2 flex flex-col sm:flex-row gap-2 shadow-2xl shadow-black/20 search-glow">
+            <div class="flex-1 flex items-center gap-3 px-4">
+              <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              <input type="text" placeholder="Poste, mot-clé ou entreprise..." class="w-full py-3 text-gray-900 placeholder:text-gray-400 focus:outline-none font-medium">
+            </div>
+            <div class="flex items-center gap-2">
+              <select class="bg-gray-100 rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-300 appearance-none cursor-pointer">
+                <option>Toutes les MRC</option>
+                <option>Abitibi-Ouest</option>
+                <option>Abitibi</option>
+                <option>Rouyn-Noranda</option>
+                <option>Vallée-de-l'Or</option>
+                <option>Témiscamingue</option>
+              </select>
+              <button class="bg-brand-600 hover:bg-brand-700 text-white font-bold px-8 py-3 rounded-xl transition whitespace-nowrap">
+                Rechercher
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick filters -->
+        <div class="flex flex-wrap justify-center gap-2 mt-6">
+          <span class="bg-white/10 border border-white/20 text-white/80 text-sm font-medium px-4 py-1.5 rounded-full hover:bg-white/20 cursor-pointer transition">Temps plein</span>
+          <span class="bg-white/10 border border-white/20 text-white/80 text-sm font-medium px-4 py-1.5 rounded-full hover:bg-white/20 cursor-pointer transition">Emploi étudiant</span>
+          <span class="bg-white/10 border border-white/20 text-white/80 text-sm font-medium px-4 py-1.5 rounded-full hover:bg-white/20 cursor-pointer transition">Télétravail</span>
+          <span class="bg-white/10 border border-white/20 text-white/80 text-sm font-medium px-4 py-1.5 rounded-full hover:bg-white/20 cursor-pointer transition">Stage</span>
+          <span class="bg-white/10 border border-white/20 text-white/80 text-sm font-medium px-4 py-1.5 rounded-full hover:bg-white/20 cursor-pointer transition">Saisonnier</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="bg-white border-b border-gray-100 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div>
+          <div class="font-display font-bold text-4xl stat-number">347</div>
+          <div class="text-gray-500 text-sm font-semibold mt-1">Emplois actifs</div>
+        </div>
+        <div>
+          <div class="font-display font-bold text-4xl stat-number">128</div>
+          <div class="text-gray-500 text-sm font-semibold mt-1">Employeurs</div>
+        </div>
+        <div>
+          <div class="font-display font-bold text-4xl stat-number">5</div>
+          <div class="text-gray-500 text-sm font-semibold mt-1">MRC couvertes</div>
+        </div>
+        <div>
+          <div class="font-display font-bold text-4xl stat-number">100%</div>
+          <div class="text-gray-500 text-sm font-semibold mt-1">Gratuit</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPLOIS EN VEDETTE -->
+  <section id="emplois" class="py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Nouveautés</span>
+          <h2 class="font-display font-bold text-3xl md:text-4xl text-gray-900 mt-2">Emplois en vedette</h2>
+        </div>
+        <a href="#" class="hidden sm:flex items-center gap-2 text-brand-600 font-bold text-sm hover:text-brand-700 transition">
+          Voir tous les emplois
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Job Card - Premium -->
+        <div class="bg-white rounded-2xl border-2 border-amber-200 p-6 card-hover relative overflow-hidden">
+          <div class="absolute top-0 right-0">
+            <div class="badge-premium text-xs font-bold text-white px-3 py-1 rounded-bl-xl">EN VEDETTE</div>
+          </div>
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center shrink-0">
+              <span class="font-display font-bold text-amber-600 text-lg">AE</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-gray-900 leading-tight">Opérateur·rice de machinerie lourde</h3>
+              <p class="text-brand-600 font-semibold text-sm mt-0.5">Agnico Eagle</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="bg-green-50 text-green-700 text-xs font-bold px-2.5 py-1 rounded-lg">Temps plein</span>
+            <span class="bg-brand-50 text-brand-700 text-xs font-bold px-2.5 py-1 rounded-lg">Abitibi-Ouest</span>
+            <span class="bg-purple-50 text-purple-700 text-xs font-bold px-2.5 py-1 rounded-lg">Mines</span>
+          </div>
+          <p class="text-gray-500 text-sm mb-4 line-clamp-2">Joignez-vous à l'équipe de la mine LaRonde. Formation payée, avantages sociaux compétitifs, rotation 14/14.</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-xl text-gray-900">35-45$/h</span>
+            <span class="text-gray-400 text-xs font-medium">Il y a 2 heures</span>
+          </div>
+        </div>
+
+        <!-- Job Card - Featured -->
+        <div class="bg-white rounded-2xl border-2 border-brand-100 p-6 card-hover relative overflow-hidden">
+          <div class="absolute top-0 right-0">
+            <div class="bg-brand-600 text-xs font-bold text-white px-3 py-1 rounded-bl-xl">VEDETTE</div>
+          </div>
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center shrink-0">
+              <span class="font-display font-bold text-brand-600 text-lg">CS</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-gray-900 leading-tight">Infirmier·ère clinicien·ne</h3>
+              <p class="text-brand-600 font-semibold text-sm mt-0.5">CISSS de l'Abitibi-Témiscamingue</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="bg-green-50 text-green-700 text-xs font-bold px-2.5 py-1 rounded-lg">Temps plein</span>
+            <span class="bg-brand-50 text-brand-700 text-xs font-bold px-2.5 py-1 rounded-lg">Rouyn-Noranda</span>
+            <span class="bg-red-50 text-red-700 text-xs font-bold px-2.5 py-1 rounded-lg">Santé</span>
+          </div>
+          <p class="text-gray-500 text-sm mb-4 line-clamp-2">Poste permanent au CLSC de Rouyn-Noranda. Prime d'éloignement, logement temporaire offert.</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-xl text-gray-900">49-63$/h</span>
+            <span class="text-gray-400 text-xs font-medium">Il y a 5 heures</span>
+          </div>
+        </div>
+
+        <!-- Job Card - Standard -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-6 card-hover">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center shrink-0">
+              <span class="font-display font-bold text-green-600 text-lg">RB</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-gray-900 leading-tight">Technicien·ne forestier·ère</h3>
+              <p class="text-brand-600 font-semibold text-sm mt-0.5">Résolu Produits Forestiers</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="bg-green-50 text-green-700 text-xs font-bold px-2.5 py-1 rounded-lg">Temps plein</span>
+            <span class="bg-brand-50 text-brand-700 text-xs font-bold px-2.5 py-1 rounded-lg">Témiscamingue</span>
+            <span class="bg-emerald-50 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-lg">Foresterie</span>
+          </div>
+          <p class="text-gray-500 text-sm mb-4 line-clamp-2">Planification et suivi des opérations forestières. Travail terrain et bureau. Véhicule fourni.</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-xl text-gray-900">28-35$/h</span>
+            <span class="text-gray-400 text-xs font-medium">Hier</span>
+          </div>
+        </div>
+
+        <!-- Job Card -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-6 card-hover">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center shrink-0">
+              <span class="font-display font-bold text-orange-600 text-lg">DJ</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-gray-900 leading-tight">Conseiller·ère financier·ère</h3>
+              <p class="text-brand-600 font-semibold text-sm mt-0.5">Desjardins — Caisse d'Amos</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="bg-green-50 text-green-700 text-xs font-bold px-2.5 py-1 rounded-lg">Temps plein</span>
+            <span class="bg-brand-50 text-brand-700 text-xs font-bold px-2.5 py-1 rounded-lg">Abitibi</span>
+            <span class="bg-indigo-50 text-indigo-700 text-xs font-bold px-2.5 py-1 rounded-lg">Finance</span>
+          </div>
+          <p class="text-gray-500 text-sm mb-4 line-clamp-2">Accompagner nos membres dans leurs projets financiers. Ambiance d'équipe dynamique, formation continue.</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-xl text-gray-900">55-70k$/an</span>
+            <span class="text-gray-400 text-xs font-medium">Hier</span>
+          </div>
+        </div>
+
+        <!-- Job Card - Étudiant -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-6 card-hover">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-12 h-12 rounded-xl bg-cyan-50 flex items-center justify-center shrink-0">
+              <span class="font-display font-bold text-cyan-600 text-lg">VA</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-gray-900 leading-tight">Animateur·rice de camp de jour</h3>
+              <p class="text-brand-600 font-semibold text-sm mt-0.5">Ville de Val-d'Or</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="bg-yellow-50 text-yellow-700 text-xs font-bold px-2.5 py-1 rounded-lg">Saisonnier</span>
+            <span class="bg-brand-50 text-brand-700 text-xs font-bold px-2.5 py-1 rounded-lg">Vallée-de-l'Or</span>
+            <span class="bg-pink-50 text-pink-700 text-xs font-bold px-2.5 py-1 rounded-lg">Loisirs</span>
+          </div>
+          <p class="text-gray-500 text-sm mb-4 line-clamp-2">Été 2026, du 23 juin au 15 août. Idéal pour les étudiants! Activités sportives, arts et plein air.</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-xl text-gray-900">17.50$/h</span>
+            <span class="text-gray-400 text-xs font-medium">Il y a 2 jours</span>
+          </div>
+        </div>
+
+        <!-- Job Card -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-6 card-hover">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-12 h-12 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+              <span class="font-display font-bold text-rose-600 text-lg">BK</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-gray-900 leading-tight">Chef·fe cuisinier·ère</h3>
+              <p class="text-brand-600 font-semibold text-sm mt-0.5">Bistro Le Moulin — La Sarre</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="bg-green-50 text-green-700 text-xs font-bold px-2.5 py-1 rounded-lg">Temps plein</span>
+            <span class="bg-brand-50 text-brand-700 text-xs font-bold px-2.5 py-1 rounded-lg">Abitibi-Ouest</span>
+            <span class="bg-orange-50 text-orange-700 text-xs font-bold px-2.5 py-1 rounded-lg">Restauration</span>
+          </div>
+          <p class="text-gray-500 text-sm mb-4 line-clamp-2">Cuisine de marché, produits locaux. Équipe passionnée, menu créatif. Pourboires partagés.</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-xl text-gray-900">22-28$/h</span>
+            <span class="text-gray-400 text-xs font-medium">Il y a 3 jours</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="#" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold px-8 py-3.5 rounded-xl transition text-lg">
+          Voir les 347 emplois
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAR MRC -->
+  <section id="mrc" class="py-16 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">5 territoires, 1 portail</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-gray-900 mt-2">Explore par MRC</h2>
+        <p class="text-gray-500 mt-3 max-w-lg mx-auto">Chaque MRC a ses opportunités. Trouve celles qui sont proches de chez toi.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+
+        <a href="#" class="mrc-card group bg-gradient-to-br from-brand-50 to-brand-100 rounded-2xl p-6 text-center border border-brand-200 hover:border-brand-400">
+          <div class="w-14 h-14 rounded-2xl bg-brand-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition">
+            <span class="text-white font-display font-bold text-xl">AO</span>
+          </div>
+          <h3 class="font-bold text-gray-900 text-sm">Abitibi-Ouest</h3>
+          <p class="text-brand-600 font-bold text-lg mt-1">67</p>
+          <p class="text-gray-500 text-xs">emplois</p>
+        </a>
+
+        <a href="#" class="mrc-card group bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-2xl p-6 text-center border border-emerald-200 hover:border-emerald-400">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition">
+            <span class="text-white font-display font-bold text-xl">AB</span>
+          </div>
+          <h3 class="font-bold text-gray-900 text-sm">Abitibi</h3>
+          <p class="text-emerald-600 font-bold text-lg mt-1">54</p>
+          <p class="text-gray-500 text-xs">emplois</p>
+        </a>
+
+        <a href="#" class="mrc-card group bg-gradient-to-br from-violet-50 to-violet-100 rounded-2xl p-6 text-center border border-violet-200 hover:border-violet-400">
+          <div class="w-14 h-14 rounded-2xl bg-violet-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition">
+            <span class="text-white font-display font-bold text-xl">RN</span>
+          </div>
+          <h3 class="font-bold text-gray-900 text-sm">Rouyn-Noranda</h3>
+          <p class="text-violet-600 font-bold text-lg mt-1">112</p>
+          <p class="text-gray-500 text-xs">emplois</p>
+        </a>
+
+        <a href="#" class="mrc-card group bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 text-center border border-amber-200 hover:border-amber-400">
+          <div class="w-14 h-14 rounded-2xl bg-amber-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition">
+            <span class="text-white font-display font-bold text-xl">VO</span>
+          </div>
+          <h3 class="font-bold text-gray-900 text-sm">Vallée-de-l'Or</h3>
+          <p class="text-amber-600 font-bold text-lg mt-1">85</p>
+          <p class="text-gray-500 text-xs">emplois</p>
+        </a>
+
+        <a href="#" class="mrc-card group bg-gradient-to-br from-teal-50 to-teal-100 rounded-2xl p-6 text-center border border-teal-200 hover:border-teal-400 col-span-2 md:col-span-1">
+          <div class="w-14 h-14 rounded-2xl bg-teal-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition">
+            <span class="text-white font-display font-bold text-xl">TM</span>
+          </div>
+          <h3 class="font-bold text-gray-900 text-sm">Témiscamingue</h3>
+          <p class="text-teal-600 font-bold text-lg mt-1">29</p>
+          <p class="text-gray-500 text-xs">emplois</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPLOYEURS VEDETTES -->
+  <section id="employeurs" class="py-16 md:py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Ils recrutent</span>
+          <h2 class="font-display font-bold text-3xl md:text-4xl text-gray-900 mt-2">Employeurs partenaires</h2>
+        </div>
+        <a href="#" class="hidden sm:flex items-center gap-2 text-brand-600 font-bold text-sm hover:text-brand-700 transition">
+          Tous les employeurs
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <a href="#" class="bg-white rounded-2xl p-6 border border-gray-200 card-hover group">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-14 h-14 rounded-xl bg-amber-100 flex items-center justify-center">
+              <span class="font-display font-bold text-amber-700 text-lg">AE</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 group-hover:text-brand-600 transition">Agnico Eagle</h3>
+              <p class="text-gray-500 text-xs font-medium">Abitibi-Ouest</p>
+            </div>
+          </div>
+          <p class="text-gray-500 text-sm mb-4 line-clamp-2">Leader mondial en exploration et production aurifère. Mines LaRonde et Goldex.</p>
+          <div class="flex items-center justify-between">
+            <span class="bg-brand-50 text-brand-700 text-xs font-bold px-2.5 py-1 rounded-lg">23 postes</span>
+            <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded-lg">Partenaire</span>
+          </div>
+        </a>
+
+        <a href="#" class="bg-white rounded-2xl p-6 border border-gray-200 card-hover group">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-14 h-14 rounded-xl bg-blue-100 flex items-center justify-center">
+              <span class="font-display font-bold text-blue-700 text-lg">CI</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 group-hover:text-brand-600 transition">CISSS-AT</h3>
+              <p class="text-gray-500 text-xs font-medium">Toute la région</p>
+            </div>
+          </div>
+          <p class="text-gray-500 text-sm mb-4 line-clamp-2">Centre intégré de santé et services sociaux. Carrières en santé dans toute la région.</p>
+          <div class="flex items-center justify-between">
+            <span class="bg-brand-50 text-brand-700 text-xs font-bold px-2.5 py-1 rounded-lg">41 postes</span>
+            <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded-lg">Partenaire</span>
+          </div>
+        </a>
+
+        <a href="#" class="bg-white rounded-2xl p-6 border border-gray-200 card-hover group">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-14 h-14 rounded-xl bg-green-100 flex items-center justify-center">
+              <span class="font-display font-bold text-green-700 text-lg">DJ</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 group-hover:text-brand-600 transition">Desjardins</h3>
+              <p class="text-gray-500 text-xs font-medium">Abitibi</p>
+            </div>
+          </div>
+          <p class="text-gray-500 text-sm mb-4 line-clamp-2">Première coopérative financière au Canada. 8 caisses dans la région, des carrières stimulantes.</p>
+          <div class="flex items-center justify-between">
+            <span class="bg-brand-50 text-brand-700 text-xs font-bold px-2.5 py-1 rounded-lg">12 postes</span>
+          </div>
+        </a>
+
+        <a href="#" class="bg-white rounded-2xl p-6 border border-gray-200 card-hover group">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-14 h-14 rounded-xl bg-orange-100 flex items-center justify-center">
+              <span class="font-display font-bold text-orange-700 text-lg">RP</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 group-hover:text-brand-600 transition">Résolu</h3>
+              <p class="text-gray-500 text-xs font-medium">Témiscamingue</p>
+            </div>
+          </div>
+          <p class="text-gray-500 text-sm mb-4 line-clamp-2">Produits forestiers diversifiés. Usines de pâtes, papier et bois d'oeuvre en Abitibi-Témiscamingue.</p>
+          <div class="flex items-center justify-between">
+            <span class="bg-brand-50 text-brand-700 text-xs font-bold px-2.5 py-1 rounded-lg">8 postes</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION ARTICLES -->
+  <section id="articles" class="py-16 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Vie régionale</span>
+          <h2 class="font-display font-bold text-3xl md:text-4xl text-gray-900 mt-2">Découvre la région</h2>
+        </div>
+        <a href="#" class="hidden sm:flex items-center gap-2 text-brand-600 font-bold text-sm hover:text-brand-700 transition">
+          Tous les articles
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <a href="#" class="group">
+          <div class="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl h-48 mb-4 flex items-end p-6 relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/20"></div>
+            <div class="absolute top-4 left-4">
+              <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">Portrait</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white relative z-10 leading-tight">Vivre et travailler à Val-d'Or : le guide complet</h3>
+          </div>
+          <p class="text-gray-500 text-sm line-clamp-2">Coût de la vie, quartiers, loisirs, garderies... Tout ce que tu dois savoir avant de t'installer en Vallée-de-l'Or.</p>
+          <div class="flex items-center gap-2 mt-3">
+            <span class="text-brand-600 font-bold text-sm group-hover:underline">Lire l'article</span>
+            <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </div>
+        </a>
+
+        <a href="#" class="group">
+          <div class="bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-2xl h-48 mb-4 flex items-end p-6 relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/20"></div>
+            <div class="absolute top-4 left-4">
+              <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">Conseil</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white relative z-10 leading-tight">5 trucs pour décrocher ton premier emploi en région</h3>
+          </div>
+          <p class="text-gray-500 text-sm line-clamp-2">Le marché de l'emploi en AT est différent. Voici comment te démarquer et décrocher le poste qui te convient.</p>
+          <div class="flex items-center gap-2 mt-3">
+            <span class="text-brand-600 font-bold text-sm group-hover:underline">Lire l'article</span>
+            <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </div>
+        </a>
+
+        <a href="#" class="group">
+          <div class="bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl h-48 mb-4 flex items-end p-6 relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/20"></div>
+            <div class="absolute top-4 left-4">
+              <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">Actualité</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white relative z-10 leading-tight">Le secteur minier recrute : 200+ postes à combler d'ici décembre</h3>
+          </div>
+          <p class="text-gray-500 text-sm line-clamp-2">Agnico Eagle, Eldorado Gold et d'autres compagnies lancent des campagnes de recrutement massives dans la région.</p>
+          <div class="flex items-center gap-2 mt-3">
+            <span class="text-brand-600 font-bold text-sm group-hover:underline">Lire l'article</span>
+            <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMANDITE SECTION -->
+  <section class="py-12 bg-gray-50 border-y border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl p-8 md:p-12 border border-amber-200 flex flex-col md:flex-row items-center gap-8">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-amber-600 text-xs font-bold uppercase tracking-wider">Commandite</span>
+            <span class="text-gray-400">|</span>
+            <span class="text-gray-500 text-xs font-medium">Emplois en mines</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl md:text-3xl text-gray-900 mb-2">Présenté par Agnico Eagle</h3>
+          <p class="text-gray-600 mb-4">Découvrez les carrières dans le secteur minier en Abitibi-Témiscamingue. Des emplois stables, bien rémunérés, avec formation payée.</p>
+          <a href="#" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-2.5 rounded-xl transition">
+            Voir les 23 postes miniers
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="w-32 h-32 rounded-2xl bg-white border border-amber-200 flex items-center justify-center shrink-0">
+          <span class="font-display font-bold text-amber-600 text-3xl">AE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="py-16 md:py-24 gradient-hero relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-brand-400/10 rounded-full blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
+      <div class="text-center max-w-3xl mx-auto">
+        <h2 class="font-display font-bold text-3xl md:text-5xl text-white mb-4">
+          Tu recrutes en<br><span class="text-accent-400">Abitibi-Témiscamingue?</span>
+        </h2>
+        <p class="text-white/70 text-lg mb-8 max-w-xl mx-auto">
+          Publie tes offres gratuitement et rejoins des milliers de candidats dans la région. Les 5 Carrefours Jeunesse-Emploi sont derrière toi.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#" class="bg-white text-brand-700 font-bold px-8 py-4 rounded-xl hover:bg-gray-50 transition text-lg">
+            Publier une offre gratuite
+          </a>
+          <a href="#" class="border-2 border-white/30 text-white font-bold px-8 py-4 rounded-xl hover:bg-white/10 transition text-lg">
+            Devenir partenaire
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-950 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-4 gap-10 mb-12">
+
+        <div class="md:col-span-1">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center">
+              <span class="text-white font-display font-bold text-sm">AT</span>
+            </div>
+            <span class="font-display font-bold text-xl text-white">JOB<span class="text-brand-400">-AT</span></span>
+          </div>
+          <p class="text-brand-300/60 text-sm leading-relaxed">Le portail d'emploi régional de l'Abitibi-Témiscamingue, porté par les 5 Carrefours Jeunesse-Emploi.</p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Emplois par MRC</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">Abitibi-Ouest</a></li>
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">Abitibi</a></li>
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">Rouyn-Noranda</a></li>
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">Vallée-de-l'Or</a></li>
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">Témiscamingue</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Secteurs populaires</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">Mines et ressources</a></li>
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">Santé et services sociaux</a></li>
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">Construction</a></li>
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">Foresterie</a></li>
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">Commerce et services</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-4">Les CJE partenaires</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">CJEAO — Abitibi-Ouest</a></li>
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">CJE Amos — Abitibi</a></li>
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">Carrefour Rouyn-Noranda</a></li>
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">CJEAE — Vallée-de-l'Or</a></li>
+            <li><a href="#" class="text-brand-300/60 text-sm hover:text-white transition">CJET — Témiscamingue</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-brand-300/40 text-sm">2026 JOB-AT. Un projet des Carrefours Jeunesse-Emploi de l'Abitibi-Témiscamingue.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-brand-300/40 text-sm hover:text-white transition">Conditions d'utilisation</a>
+          <a href="#" class="text-brand-300/40 text-sm hover:text-white transition">Confidentialité</a>
+          <a href="#" class="text-brand-300/40 text-sm hover:text-white transition">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
